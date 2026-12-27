@@ -1,0 +1,159 @@
+/* =================================
+1. 기본 디자인 설정
+================================= */
+
+:root {
+    --main-color: #2563eb;
+    --background-color: #ffffff;
+    --text-color: #222222;
+    --header-color: #ffffff;
+    --button-color: #2563eb;
+}
+
+/* =================================
+2. 전체 화면
+================================= */
+
+* { /* 기존 - 오타를 * 로 수정했습니다 */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* =================================
+3. 상단 헤더
+================================= */
+
+.header {
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background-color: var(--header-color);
+}
+
+/* 로고 (1:1 비율 적용) */
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 55px;         /* 가로 세로를 똑같이 55px로 맞춰 1:1 비율 유지 */
+    height: 55px;
+    object-fit: cover;   /* 꽉 차게 들어감 */
+    border-radius: 50%;  /* 동그란 원형 로고 (네모난 로고를 원하시면 이 줄을 지우세요) */
+    display: block;
+}
+
+/* =================================
+4. 메뉴
+================================= */
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--text-color);
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    color: var(--main-color);
+}
+
+/* =================================
+5. 메인 화면
+================================= */
+
+.main {
+    min-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 40px 20px;
+
+    background-image: url("images/background.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.main h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.main p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* =================================
+6. 버튼
+================================= */
+
+.main-button {
+    display: inline-block;
+
+    padding: 14px 30px;
+
+    background-color: var(--button-color);
+    color: white;
+
+    text-decoration: none;
+    border-radius: 8px;
+
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    opacity: 0.8;
+}
+
+/* =================================
+7. 모바일 화면 대응
+================================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main h1 {
+        font-size: 32px;
+    }
+}
